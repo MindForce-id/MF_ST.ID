@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="MIND FORCE — Premium streetwear collection.">
+<title>MIND FORCE — Streetwear</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;background:#fff;color:#111;line-height:1.5}
+button{font-family:inherit}
+a{text-decoration:none;color:inherit}
+
+/* NAV */
+header{
+  position:sticky;top:0;z-index:1000;
+  background:#050505;color:#fff;
+  border-bottom:1px solid #222;
+}
+.navbar{
+  max-width:1200px;margin:auto;padding:18px 24px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px
+}
+.logo{display:flex;align-items:center}.logo img{width:120px;height:auto;display:block}
+nav{display:flex;align-items:center;gap:22px}
+nav a{font-size:11px;font-weight:800;letter-spacing:1px}
+nav a:hover{opacity:.6}
+
+.cart-button{
+  position:relative;border:1px solid #555;background:#fff;color:#000;
+  padding:10px 15px;cursor:pointer;font-size:11px;font-weight:900;
+  letter-spacing:.7px
+}
+.cart-button:hover{background:#ddd}
+.cart-count{
+  position:absolute;top:-9px;right:-9px;
+  min-width:21px;height:21px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:#000;color:#fff;border:1px solid #fff;font-size:10px
+}
+
+/* HERO */
+.hero{
+  min-height:650px;background:#050505;color:#fff;
+  display:flex;align-items:center
+}
+.hero-inner{
+  width:min(1200px,100%);margin:auto;padding:80px 24px;
+  display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center
+}
+.kicker{font-size:11px;letter-spacing:4px;font-weight:800;margin-bottom:18px;color:#aaa}
+.hero h1{font-size:clamp(55px,9vw,110px);line-height:.86;letter-spacing:-5px}
+.hero p{max-width:580px;color:#bbb;margin:28px 0;font-size:15px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{
+  display:inline-block;border:1px solid #fff;padding:14px 20px;
+  font-size:11px;font-weight:900;letter-spacing:1px;cursor:pointer
+}
+.btn.primary{background:#fff;color:#000}
+.btn.secondary{background:transparent;color:#fff}
+.hero-card{
+  min-height:430px;border:1px solid #333;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:30px
+}
+.hero-card img{width:230px;max-width:80%;height:auto;display:block}
+
+/* SECTIONS */
+.section{max-width:1200px;margin:auto;padding:90px 24px}
+.section-head{
+  display:flex;justify-content:space-between;gap:30px;align-items:end;
+  margin-bottom:35px
+}
+.section-label{font-size:10px;letter-spacing:3px;color:#777;font-weight:900;margin-bottom:10px}
+.section h2{font-size:40px;letter-spacing:-2px}
+.section-head p{max-width:380px;color:#777;font-size:13px}
+
+/* PRODUCTS */
+.products{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:22px
+}
+.product{border:1px solid #e5e5e5;background:#fff}
+.product-media{position:relative;background:#f3f3f3;overflow:hidden}
+.product-media img{
+  display:block;width:100%;height:380px;object-fit:cover;
+  transition:transform .4s ease
+}
+.product:hover .product-media img{transform:scale(1.035)}
+.badge{
+  position:absolute;top:12px;left:12px;z-index:2;
+  background:#000;color:#fff;padding:6px 8px;font-size:9px;
+  letter-spacing:1px;font-weight:900
+}
+.info{padding:18px}
+.info h3{font-size:16px;letter-spacing:.5px;margin-bottom:7px}
+.info p{font-size:12px;color:#777;min-height:38px;margin-bottom:12px}
+.price{font-size:17px;font-weight:900;margin-bottom:12px}
+.sizes{display:flex;gap:5px;margin-bottom:14px;flex-wrap:wrap}
+.size{
+  min-width:32px;text-align:center;border:1px solid #ddd;
+  padding:5px 7px;font-size:10px;font-weight:800
+}
+.buy{
+  width:100%;border:1px solid #111;background:#111;color:#fff;
+  padding:12px 10px;cursor:pointer;font-size:10px;font-weight:900;
+  letter-spacing:.7px;margin-top:7px
+}
+.buy:hover{background:#333}
+
+/* BRAND */
+.brand-section{background:#f5f5f5}
+.brand-grid{
+  max-width:1200px;margin:auto;padding:90px 24px;
+  display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center
+}
+.brand-grid h2{font-size:55px;line-height:.95;letter-spacing:-3px}
+.brand-grid p{color:#666;font-size:14px;margin-top:20px;max-width:560px}
+.brand-box{background:#000;color:#fff;padding:55px;text-align:center}
+.brand-box strong{font-size:50px;letter-spacing:-3px}
+
+/* RESELLER */
+.reseller{border:1px solid #ddd;padding:35px;background:#fff}
+.reseller h3{font-size:25px;margin-bottom:10px}
+.reseller p{color:#666;font-size:13px;margin-bottom:20px}
+.reseller-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:25px}
+.reseller-list div{background:#f5f5f5;padding:15px;font-size:12px;font-weight:800}
+
+/* FOOTER */
+footer{background:#050505;color:#fff}
+.footer-inner{
+  max-width:1200px;margin:auto;padding:60px 24px;
+  display:grid;grid-template-columns:1fr 1fr;gap:40px
+}
+footer h2{font-size:30px;letter-spacing:2px}
+footer p{color:#999;font-size:13px;margin-top:10px}
+.footer-links{display:flex;justify-content:flex-end;gap:20px;align-items:center}
+.footer-links a{font-size:11px;font-weight:800}
+.copyright{border-top:1px solid #222;padding:18px 24px;text-align:center;color:#666;font-size:10px}
+
+/* CART */
+.cart-overlay{
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:1998
+}
+.cart-overlay.active{display:block}
+.cart-drawer{
+  position:fixed;top:0;right:-450px;width:min(430px,100%);
+  height:100vh;background:#fff;z-index:1999;
+  transition:right .3s ease;display:flex;flex-direction:column;
+  box-shadow:-15px 0 50px rgba(0,0,0,.2)
+}
+.cart-drawer.active{right:0}
+.cart-header{
+  padding:20px;border-bottom:1px solid #ddd;
+  display:flex;align-items:center;justify-content:space-between
+}
+.cart-header h2{font-size:20px}
+.cart-close{border:0;background:none;font-size:28px;cursor:pointer}
+.cart-content{flex:1;overflow:auto;padding:18px}
+.empty-cart{text-align:center;color:#777;padding:60px 10px;font-size:13px}
+.cart-item{
+  display:grid;grid-template-columns:68px 1fr auto;
+  gap:12px;padding:13px 0;border-bottom:1px solid #eee
+}
+.cart-item img{width:68px;height:78px;object-fit:cover;background:#eee}
+.cart-info h4{font-size:13px;margin-bottom:5px}
+.cart-info p{font-size:11px;color:#777;margin:2px 0}
+.cart-remove{border:0;background:none;color:#888;cursor:pointer;font-size:10px}
+.cart-footer{padding:18px;border-top:1px solid #ddd}
+.cart-total{display:flex;justify-content:space-between;font-size:17px;font-weight:900;margin-bottom:14px}
+.checkout-cart{
+  width:100%;border:0;background:#000;color:#fff;padding:15px;
+  cursor:pointer;font-size:11px;font-weight:900;letter-spacing:1px
+}
+.checkout-cart:hover{background:#333}
+
+/* CHECKOUT MODAL */
+.checkout-modal{
+  display:none;position:fixed;inset:0;z-index:3000;
+  background:rgba(0,0,0,.72);backdrop-filter:blur(6px);
+  align-items:center;justify-content:center;padding:18px
+}
+.checkout-modal.active{display:flex}
+.checkout-box{
+  width:min(570px,100%);max-height:94vh;overflow:auto;
+  background:#fff;padding:28px;position:relative
+}
+.checkout-close{
+  position:absolute;right:16px;top:12px;border:0;background:none;
+  font-size:27px;cursor:pointer
+}
+.checkout-box h3{font-size:27px}
+.checkout-sub{font-size:12px;color:#777;margin:5px 0 20px}
+.selected-product{
+  display:flex;gap:13px;align-items:center;padding:10px;background:#f5f5f5;margin-bottom:18px
+}
+.selected-product img{width:65px;height:70px;object-fit:cover}
+.selected-product strong{display:block;font-size:14px}
+.selected-product span{font-size:11px;color:#777}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.field{margin-bottom:5px}
+.field.full{grid-column:1/-1}
+.field label{display:block;font-size:10px;font-weight:900;margin-bottom:6px;letter-spacing:.5px}
+.field input,.field textarea,.field select{
+  width:100%;border:1px solid #ddd;padding:12px;font-size:12px;
+  outline:none;background:#fff
+}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:#111}
+.field textarea{min-height:75px;resize:vertical}
+.checkout-summary{border-top:1px solid #eee;margin-top:15px;padding-top:15px}
+.summary-row{display:flex;justify-content:space-between;font-size:12px;margin:5px 0}
+.summary-total{font-size:18px;font-weight:900;margin-top:10px}
+.checkout-submit{
+  width:100%;border:0;background:#000;color:#fff;padding:15px;
+  margin-top:17px;cursor:pointer;font-size:11px;font-weight:900;letter-spacing:1px
+}
+
+/* RESPONSIVE */
+@media(max-width:1000px){
+  .products{grid-template-columns:repeat(2,1fr)}
+  .hero-inner{grid-template-columns:1fr}
+  .hero-card{min-height:280px}
+}
+@media(max-width:650px){
+  .navbar{padding:14px 16px}
+  nav{gap:9px}
+  nav a{display:none}
+  .logo img{width:90px}
+  .hero{min-height:600px}
+  .hero-inner{padding:70px 18px}
+  .hero h1{font-size:62px}
+  .hero-card{display:none}
+  .section{padding:65px 16px}
+  .section-head{display:block}
+  .section-head p{margin-top:12px}
+  .products{grid-template-columns:1fr;gap:18px}
+  .product-media img{height:auto;max-height:520px}
+  .brand-grid{grid-template-columns:1fr;padding:65px 16px}
+  .brand-grid h2{font-size:45px}
+  .reseller-list{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr;padding:45px 16px}
+  .footer-links{justify-content:flex-start;flex-wrap:wrap}
+  .form-grid{grid-template-columns:1fr}
+  .field.full{grid-column:auto}
+  .checkout-box{padding:23px 17px}
+}
+
+.variant-select{width:100%;margin:8px 0 10px;padding:11px 12px;border:1px solid #ddd;background:#fff;font:inherit;font-size:12px;font-weight:700;outline:none}
+.variant-select:focus{border-color:#111}
+.promo-strip{background:#111;color:#fff;text-align:center;padding:10px 14px;font-size:12px;font-weight:800;letter-spacing:.08em}
+.free-shipping{display:inline-block;margin:4px 0 10px;padding:5px 8px;border:1px solid #111;font-size:10px;font-weight:900;letter-spacing:.08em}
+.price-options{font-size:11px;line-height:1.7;color:#555;margin-bottom:8px}
+
+</style>
+
+<!-- =========================
+     META PIXEL - MIND FORCE
+     Ganti 123456789012345 dengan Pixel ID Meta kamu
+========================= -->
+<script>
+  const META_PIXEL_ID = "123456789012345";
+
+  if (META_PIXEL_ID && META_PIXEL_ID !== "123456789012345") {
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+
+    fbq('init', META_PIXEL_ID);
+    fbq('track', 'PageView');
+  }
+
+  function mfTrack(eventName, params = {}) {
+    const payload = {
+      ...params,
+      event_source_url: window.location.href
+    };
+    if (typeof fbq === "function") {
+      fbq('track', eventName, payload);
+    }
+    mfDebug(eventName, payload);
+  }
+
+  function mfTrackCustom(eventName, params = {}) {
+    const payload = {
+      ...params,
+      event_source_url: window.location.href
+    };
+    if (typeof fbq === "function") {
+      fbq('trackCustom', eventName, payload);
+    }
+    mfDebug(eventName, payload);
+  }
+</script>
+<noscript>
+  <img height="1" width="1" style="display:none"
+       src="https://www.facebook.com/tr?id=123456789012345&ev=PageView&noscript=1"
+       alt="">
+</noscript>
+
+
+<script>
+/* MIND FORCE: optional event logger for debugging in browser console */
+window.MF_ANALYTICS_DEBUG = false;
+function mfDebug(eventName, data){
+  if(window.MF_ANALYTICS_DEBUG){
+    console.log("[MIND FORCE]", eventName, data);
+  }
+}
+</script>
+
+
+<!-- =========================
+     MIND FORCE PRODUCT CATALOG DATA
+     Data ini menjadi sumber katalog produk website.
+========================= -->
+<script type="application/ld+json" id="mind-force-product-catalog">
+[
+  {
+    "id": "mf_champions_front",
+    "title": "CHAMPIONS — Desain depan saja",
+    "description": "Desain bold untuk karakter yang percaya diri. Desain depan saja. Gratis ongkir.",
+    "availability": "in stock",
+    "condition": "new",
+    "price": "135000 IDR",
+    "link": "https://mindforce-id.github.io/M.F/#koleksi",
+    "image_link": "https://mindforce-id.github.io/M.F/foto/CHAMPIONS.jpeg",
+    "brand": "MIND FORCE"
+  },
+  {
+    "id": "mf_champions_front_back",
+    "title": "CHAMPIONS — Desain depan + belakang",
+    "description": "Desain bold untuk karakter yang percaya diri. Desain depan + belakang. Gratis ongkir.",
+    "availability": "in stock",
+    "condition": "new",
+    "price": "145000 IDR",
+    "link": "https://mindforce-id.github.io/M.F/#koleksi",
+    "image_link": "https://mindforce-id.github.io/M.F/foto/CHAMPIONS.jpeg",
+    "brand": "MIND FORCE"
+  },
+  {
+    "id": "mf_dontnees_front",
+    "title": "DONTNEES — Desain depan saja",
+    "description": "Typography streetwear dengan karakter tegas. Desain depan saja. Gratis ongkir.",
+    "availability": "in stock",
+    "condition": "new",
+    "price": "135000 IDR",
+    "link": "https://mindforce-id.github.io/M.F/#koleksi",
+    "image_link": "https://mindforce-id.github.io/M.F/foto/DONTNEES.jpeg",
+    "brand": "MIND FORCE"
+  },
+  {
+    "id": "mf_dontnees_front_back",
+    "title": "DONTNEES — Desain depan + belakang",
+    "description": "Typography streetwear dengan karakter tegas. Desain depan + belakang. Gratis ongkir.",
+    "availability": "in stock",
+    "condition": "new",
+    "price": "145000 IDR",
+    "link": "https://mindforce-id.github.io/M.F/#koleksi",
+    "image_link": "https://mindforce-id.github.io/M.F/foto/DONTNEES.jpeg",
+    "brand": "MIND FORCE"
+  },
+  {
+    "id": "mf_gondihits_front",
+    "title": "GONDIHITS — Desain depan saja",
+    "description": "Desain bold dengan nuansa streetwear modern. Desain depan saja. Gratis ongkir.",
+    "availability": "in stock",
+    "condition": "new",
+    "price": "135000 IDR",
+    "link": "https://mindforce-id.github.io/M.F/#koleksi",
+    "image_link": "https://mindforce-id.github.io/M.F/foto/GONDIHITS.jpeg",
+    "brand": "MIND FORCE"
+  },
+  {
+    "id": "mf_gondihits_front_back",
+    "title": "GONDIHITS — Desain depan + belakang",
+    "description": "Desain bold dengan nuansa streetwear modern. Desain depan + belakang. Gratis ongkir.",
+    "availability": "in stock",
+    "condition": "new",
+    "price": "145000 IDR",
+    "link": "https://mindforce-id.github.io/M.F/#koleksi",
+    "image_link": "https://mindforce-id.github.io/M.F/foto/GONDIHITS.jpeg",
+    "brand": "MIND FORCE"
+  },
+  {
+    "id": "mf_improvement_front",
+    "title": "IMPROVEMENT — Desain depan saja",
+    "description": "Desain untuk semangat berkembang setiap hari. Desain depan saja. Gratis ongkir.",
+    "availability": "in stock",
+    "condition": "new",
+    "price": "135000 IDR",
+    "link": "https://mindforce-id.github.io/M.F/#koleksi",
+    "image_link": "https://mindforce-id.github.io/M.F/foto/IMPROVEMENT.jpeg",
+    "brand": "MIND FORCE"
+  },
+  {
+    "id": "mf_improvement_front_back",
+    "title": "IMPROVEMENT — Desain depan + belakang",
+    "description": "Desain untuk semangat berkembang setiap hari. Desain depan + belakang. Gratis ongkir.",
+    "availability": "in stock",
+    "condition": "new",
+    "price": "145000 IDR",
+    "link": "https://mindforce-id.github.io/M.F/#koleksi",
+    "image_link": "https://mindforce-id.github.io/M.F/foto/IMPROVEMENT.jpeg",
+    "brand": "MIND FORCE"
+  },
+  {
+    "id": "mf_lowrider_front",
+    "title": "LOWRIDER — Desain depan saja",
+    "description": "Gaya streetwear santai dengan karakter kuat. Desain depan saja. Gratis ongkir.",
+    "availability": "in stock",
+    "condition": "new",
+    "price": "135000 IDR",
+    "link": "https://mindforce-id.github.io/M.F/#koleksi",
+    "image_link": "https://mindforce-id.github.io/M.F/foto/LOWRIDER.jpeg",
+    "brand": "MIND FORCE"
+  },
+  {
+    "id": "mf_lowrider_front_back",
+    "title": "LOWRIDER — Desain depan + belakang",
+    "description": "Gaya streetwear santai dengan karakter kuat. Desain depan + belakang. Gratis ongkir.",
+    "availability": "in stock",
+    "condition": "new",
+    "price": "145000 IDR",
+    "link": "https://mindforce-id.github.io/M.F/#koleksi",
+    "image_link": "https://mindforce-id.github.io/M.F/foto/LOWRIDER.jpeg",
+    "brand": "MIND FORCE"
+  },
+  {
+    "id": "mf_positive_energy_front",
+    "title": "POSITIVE ENERGY — Desain depan saja",
+    "description": "Pesan positif untuk energi dan gaya sehari-hari. Desain depan saja. Gratis ongkir.",
+    "availability": "in stock",
+    "condition": "new",
+    "price": "135000 IDR",
+    "link": "https://mindforce-id.github.io/M.F/#koleksi",
+    "image_link": "https://mindforce-id.github.io/M.F/foto/POSITIVE%20ENERGY.jpeg",
+    "brand": "MIND FORCE"
+  },
+  {
+    "id": "mf_positive_energy_front_back",
+    "title": "POSITIVE ENERGY — Desain depan + belakang",
+    "description": "Pesan positif untuk energi dan gaya sehari-hari. Desain depan + belakang. Gratis ongkir.",
+    "availability": "in stock",
+    "condition": "new",
+    "price": "145000 IDR",
+    "link": "https://mindforce-id.github.io/M.F/#koleksi",
+    "image_link": "https://mindforce-id.github.io/M.F/foto/POSITIVE%20ENERGY.jpeg",
+    "brand": "MIND FORCE"
+  },
+  {
+    "id": "mf_stand_alone_front",
+    "title": "STAND ALONE — Desain depan saja",
+    "description": "Untuk kamu yang berani berdiri dengan prinsip sendiri. Desain depan saja. Gratis ongkir.",
+    "availability": "in stock",
+    "condition": "new",
+    "price": "135000 IDR",
+    "link": "https://mindforce-id.github.io/M.F/#koleksi",
+    "image_link": "https://mindforce-id.github.io/M.F/foto/STAND%20ALONE.jpeg",
+    "brand": "MIND FORCE"
+  },
+  {
+    "id": "mf_stand_alone_front_back",
+    "title": "STAND ALONE — Desain depan + belakang",
+    "description": "Untuk kamu yang berani berdiri dengan prinsip sendiri. Desain depan + belakang. Gratis ongkir.",
+    "availability": "in stock",
+    "condition": "new",
+    "price": "145000 IDR",
+    "link": "https://mindforce-id.github.io/M.F/#koleksi",
+    "image_link": "https://mindforce-id.github.io/M.F/foto/STAND%20ALONE.jpeg",
+    "brand": "MIND FORCE"
+  },
+  {
+    "id": "mf_starcollections_front",
+    "title": "STARCOLLECTIONS — Desain depan saja",
+    "description": "Desain star collection dengan karakter eksklusif. Desain depan saja. Gratis ongkir.",
+    "availability": "in stock",
+    "condition": "new",
+    "price": "135000 IDR",
+    "link": "https://mindforce-id.github.io/M.F/#koleksi",
+    "image_link": "https://mindforce-id.github.io/M.F/foto/STARCOLLECTIONS.jpeg",
+    "brand": "MIND FORCE"
+  },
+  {
+    "id": "mf_starcollections_front_back",
+    "title": "STARCOLLECTIONS — Desain depan + belakang",
+    "description": "Desain star collection dengan karakter eksklusif. Desain depan + belakang. Gratis ongkir.",
+    "availability": "in stock",
+    "condition": "new",
+    "price": "145000 IDR",
+    "link": "https://mindforce-id.github.io/M.F/#koleksi",
+    "image_link": "https://mindforce-id.github.io/M.F/foto/STARCOLLECTIONS.jpeg",
+    "brand": "MIND FORCE"
+  },
+  {
+    "id": "mf_success_front",
+    "title": "SUCCESS — Desain depan saja",
+    "description": "Desain motivasional untuk perjalanan menuju sukses. Desain depan saja. Gratis ongkir.",
+    "availability": "in stock",
+    "condition": "new",
+    "price": "135000 IDR",
+    "link": "https://mindforce-id.github.io/M.F/#koleksi",
+    "image_link": "https://mindforce-id.github.io/M.F/foto/SUCCESS.jpeg",
+    "brand": "MIND FORCE"
+  },
+  {
+    "id": "mf_success_front_back",
+    "title": "SUCCESS — Desain depan + belakang",
+    "description": "Desain motivasional untuk perjalanan menuju sukses. Desain depan + belakang. Gratis ongkir.",
+    "availability": "in stock",
+    "condition": "new",
+    "price": "145000 IDR",
+    "link": "https://mindforce-id.github.io/M.F/#koleksi",
+    "image_link": "https://mindforce-id.github.io/M.F/foto/SUCCESS.jpeg",
+    "brand": "MIND FORCE"
+  },
+  {
+    "id": "mf_underground_front",
+    "title": "UNDERGROUND — Desain depan saja",
+    "description": "Nuansa underground yang gelap, tegas, dan modern. Desain depan saja. Gratis ongkir.",
+    "availability": "in stock",
+    "condition": "new",
+    "price": "135000 IDR",
+    "link": "https://mindforce-id.github.io/M.F/#koleksi",
+    "image_link": "https://mindforce-id.github.io/M.F/foto/UNDERGROUND.jpeg",
+    "brand": "MIND FORCE"
+  },
+  {
+    "id": "mf_underground_front_back",
+    "title": "UNDERGROUND — Desain depan + belakang",
+    "description": "Nuansa underground yang gelap, tegas, dan modern. Desain depan + belakang. Gratis ongkir.",
+    "availability": "in stock",
+    "condition": "new",
+    "price": "145000 IDR",
+    "link": "https://mindforce-id.github.io/M.F/#koleksi",
+    "image_link": "https://mindforce-id.github.io/M.F/foto/UNDERGROUND.jpeg",
+    "brand": "MIND FORCE"
+  }
+]
+</script>
+
+</head>
+
+<body>
+
+<div class="promo-strip">SEMUA PESANAN GRATIS ONGKIR • DEPAN Rp135.000 • DEPAN + BELAKANG Rp145.000</div>
+
+<header>
+  <div class="navbar">
+    <a class="logo" href="#" aria-label="MIND FORCE"><img src="foto/logo.png" alt="MIND FORCE"></a>
+
+    <nav>
+      <a href="#koleksi">KOLEKSI</a>
+      <a href="#brand">BRAND</a>
+      <a href="#reseller">RESELLER</a>
+      <a href="#kontak">KONTAK</a>
+      <button class="cart-button" type="button" onclick="toggleCart()">
+        KERANJANG <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="kicker">MIND FORCE / STREETWEAR</div>
+      <h1>WEAR<br>YOUR<br>MIND.</h1>
+      <p>
+        Streetwear dengan karakter. Pilih desain yang mewakili
+        mindset, energi, dan gaya kamu. Semua pesanan GRATIS ONGKIR.
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#koleksi">LIHAT KOLEKSI</a>
+        <a class="btn secondary" href="#reseller">CUSTOM BRAND</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <img src="foto/logo.png" alt="MIND FORCE"></div>
+  </div>
+</section>
+
+<section class="section" id="koleksi">
+  <div class="section-head">
+    <div>
+      <div class="section-label">01 / COLLECTION</div>
+      <h2>10 DESAIN</h2>
+    </div>
+    <p>
+      Koleksi MIND FORCE dengan ukuran S sampai XXL.
+      Desain depan Rp135.000 • depan + belakang Rp145.000 • GRATIS ONGKIR.
+    </p>
+  </div>
+
+  <div class="products">
+
+    <article class="product" data-product-id="mf_champions" itemscope itemtype="https://schema.org/Product">
+      <div class="product-media">
+        <span class="badge">01</span>
+        <img src="foto/CHAMPIONS.jpeg" alt="CHAMPIONS" itemprop="image" data-product-id="mf_champions">
+      </div>
+      <div class="info">
+        <h3 itemprop="name">CHAMPIONS</h3>
+        <p>Desain bold untuk karakter yang percaya diri.</p>
+        <div class="price">Mulai Rp135.000</div>
+        <div class="price-options"><strong>Depan saja:</strong> Rp135.000<br><strong>Depan + belakang:</strong> Rp145.000</div>
+        <div class="free-shipping">GRATIS ONGKIR</div>
+        <div class="sizes"><span class="size">S</span><span class="size">M</span><span class="size">L</span><span class="size">XL</span><span class="size">XXL</span></div>
+        <select class="variant-select" data-product="mf_champions" aria-label="Pilih desain CHAMPIONS">
+          <option value="front">Desain depan saja — Rp135.000</option>
+          <option value="front_back">Desain depan + belakang — Rp145.000</option>
+        </select>
+        <button class="buy" onclick="addProductFromCard(this)">+ TAMBAH KE KERANJANG</button>
+        <button class="buy" onclick="buyProductFromCard(this)">BELI SEKARANG →</button>
+      </div>
+    </article>
+
+    <article class="product" data-product-id="mf_dontnees" itemscope itemtype="https://schema.org/Product">
+      <div class="product-media">
+        <span class="badge">02</span>
+        <img src="foto/DONTNEES.jpeg" alt="DONTNEES" itemprop="image" data-product-id="mf_dontnees">
+      </div>
+      <div class="info">
+        <h3 itemprop="name">DONTNEES</h3>
+        <p>Typography streetwear dengan karakter tegas.</p>
+        <div class="price">Mulai Rp135.000</div>
+        <div class="price-options"><strong>Depan saja:</strong> Rp135.000<br><strong>Depan + belakang:</strong> Rp145.000</div>
+        <div class="free-shipping">GRATIS ONGKIR</div>
+        <div class="sizes"><span class="size">S</span><span class="size">M</span><span class="size">L</span><span class="size">XL</span><span class="size">XXL</span></div>
+        <select class="variant-select" data-product="mf_dontnees" aria-label="Pilih desain DONTNEES">
+          <option value="front">Desain depan saja — Rp135.000</option>
+          <option value="front_back">Desain depan + belakang — Rp145.000</option>
+        </select>
+        <button class="buy" onclick="addProductFromCard(this)">+ TAMBAH KE KERANJANG</button>
+        <button class="buy" onclick="buyProductFromCard(this)">BELI SEKARANG →</button>
+      </div>
+    </article>
+
+    <article class="product" data-product-id="mf_gondihits" itemscope itemtype="https://schema.org/Product">
+      <div class="product-media">
+        <span class="badge">03</span>
+        <img src="foto/GONDIHITS.jpeg" alt="GONDIHITS" itemprop="image" data-product-id="mf_gondihits">
+      </div>
+      <div class="info">
+        <h3 itemprop="name">GONDIHITS</h3>
+        <p>Desain bold dengan nuansa streetwear modern.</p>
+        <div class="price">Mulai Rp135.000</div>
+        <div class="price-options"><strong>Depan saja:</strong> Rp135.000<br><strong>Depan + belakang:</strong> Rp145.000</div>
+        <div class="free-shipping">GRATIS ONGKIR</div>
+        <div class="sizes"><span class="size">S</span><span class="size">M</span><span class="size">L</span><span class="size">XL</span><span class="size">XXL</span></div>
+        <select class="variant-select" data-product="mf_gondihits" aria-label="Pilih desain GONDIHITS">
+          <option value="front">Desain depan saja — Rp135.000</option>
+          <option value="front_back">Desain depan + belakang — Rp145.000</option>
+        </select>
+        <button class="buy" onclick="addProductFromCard(this)">+ TAMBAH KE KERANJANG</button>
+        <button class="buy" onclick="buyProductFromCard(this)">BELI SEKARANG →</button>
+      </div>
+    </article>
+
+    <article class="product" data-product-id="mf_improvement" itemscope itemtype="https://schema.org/Product">
+      <div class="product-media">
+        <span class="badge">04</span>
+        <img src="foto/IMPROVEMENT.jpeg" alt="IMPROVEMENT" itemprop="image" data-product-id="mf_improvement">
+      </div>
+      <div class="info">
+        <h3 itemprop="name">IMPROVEMENT</h3>
+        <p>Desain untuk semangat berkembang setiap hari.</p>
+        <div class="price">Mulai Rp135.000</div>
+        <div class="price-options"><strong>Depan saja:</strong> Rp135.000<br><strong>Depan + belakang:</strong> Rp145.000</div>
+        <div class="free-shipping">GRATIS ONGKIR</div>
+        <div class="sizes"><span class="size">S</span><span class="size">M</span><span class="size">L</span><span class="size">XL</span><span class="size">XXL</span></div>
+        <select class="variant-select" data-product="mf_improvement" aria-label="Pilih desain IMPROVEMENT">
+          <option value="front">Desain depan saja — Rp135.000</option>
+          <option value="front_back">Desain depan + belakang — Rp145.000</option>
+        </select>
+        <button class="buy" onclick="addProductFromCard(this)">+ TAMBAH KE KERANJANG</button>
+        <button class="buy" onclick="buyProductFromCard(this)">BELI SEKARANG →</button>
+      </div>
+    </article>
+
+    <article class="product" data-product-id="mf_lowrider" itemscope itemtype="https://schema.org/Product">
+      <div class="product-media">
+        <span class="badge">05</span>
+        <img src="foto/LOWRIDER.jpeg" alt="LOWRIDER" itemprop="image" data-product-id="mf_lowrider">
+      </div>
+      <div class="info">
+        <h3 itemprop="name">LOWRIDER</h3>
+        <p>Gaya streetwear santai dengan karakter kuat.</p>
+        <div class="price">Mulai Rp135.000</div>
+        <div class="price-options"><strong>Depan saja:</strong> Rp135.000<br><strong>Depan + belakang:</strong> Rp145.000</div>
+        <div class="free-shipping">GRATIS ONGKIR</div>
+        <div class="sizes"><span class="size">S</span><span class="size">M</span><span class="size">L</span><span class="size">XL</span><span class="size">XXL</span></div>
+        <select class="variant-select" data-product="mf_lowrider" aria-label="Pilih desain LOWRIDER">
+          <option value="front">Desain depan saja — Rp135.000</option>
+          <option value="front_back">Desain depan + belakang — Rp145.000</option>
+        </select>
+        <button class="buy" onclick="addProductFromCard(this)">+ TAMBAH KE KERANJANG</button>
+        <button class="buy" onclick="buyProductFromCard(this)">BELI SEKARANG →</button>
+      </div>
+    </article>
+
+    <article class="product" data-product-id="mf_positive_energy" itemscope itemtype="https://schema.org/Product">
+      <div class="product-media">
+        <span class="badge">06</span>
+        <img src="foto/POSITIVE%20ENERGY.jpeg" alt="POSITIVE ENERGY" itemprop="image" data-product-id="mf_positive_energy">
+      </div>
+      <div class="info">
+        <h3 itemprop="name">POSITIVE ENERGY</h3>
+        <p>Pesan positif untuk energi dan gaya sehari-hari.</p>
+        <div class="price">Mulai Rp135.000</div>
+        <div class="price-options"><strong>Depan saja:</strong> Rp135.000<br><strong>Depan + belakang:</strong> Rp145.000</div>
+        <div class="free-shipping">GRATIS ONGKIR</div>
+        <div class="sizes"><span class="size">S</span><span class="size">M</span><span class="size">L</span><span class="size">XL</span><span class="size">XXL</span></div>
+        <select class="variant-select" data-product="mf_positive_energy" aria-label="Pilih desain POSITIVE ENERGY">
+          <option value="front">Desain depan saja — Rp135.000</option>
+          <option value="front_back">Desain depan + belakang — Rp145.000</option>
+        </select>
+        <button class="buy" onclick="addProductFromCard(this)">+ TAMBAH KE KERANJANG</button>
+        <button class="buy" onclick="buyProductFromCard(this)">BELI SEKARANG →</button>
+      </div>
+    </article>
+
+    <article class="product" data-product-id="mf_stand_alone" itemscope itemtype="https://schema.org/Product">
+      <div class="product-media">
+        <span class="badge">07</span>
+        <img src="foto/STAND%20ALONE.jpeg" alt="STAND ALONE" itemprop="image" data-product-id="mf_stand_alone">
+      </div>
+      <div class="info">
+        <h3 itemprop="name">STAND ALONE</h3>
+        <p>Untuk kamu yang berani berdiri dengan prinsip sendiri.</p>
+        <div class="price">Mulai Rp135.000</div>
+        <div class="price-options"><strong>Depan saja:</strong> Rp135.000<br><strong>Depan + belakang:</strong> Rp145.000</div>
+        <div class="free-shipping">GRATIS ONGKIR</div>
+        <div class="sizes"><span class="size">S</span><span class="size">M</span><span class="size">L</span><span class="size">XL</span><span class="size">XXL</span></div>
+        <select class="variant-select" data-product="mf_stand_alone" aria-label="Pilih desain STAND ALONE">
+          <option value="front">Desain depan saja — Rp135.000</option>
+          <option value="front_back">Desain depan + belakang — Rp145.000</option>
+        </select>
+        <button class="buy" onclick="addProductFromCard(this)">+ TAMBAH KE KERANJANG</button>
+        <button class="buy" onclick="buyProductFromCard(this)">BELI SEKARANG →</button>
+      </div>
+    </article>
+
+    <article class="product" data-product-id="mf_starcollections" itemscope itemtype="https://schema.org/Product">
+      <div class="product-media">
+        <span class="badge">08</span>
+        <img src="foto/STARCOLLECTIONS.jpeg" alt="STARCOLLECTIONS" itemprop="image" data-product-id="mf_starcollections">
+      </div>
+      <div class="info">
+        <h3 itemprop="name">STARCOLLECTIONS</h3>
+        <p>Desain star collection dengan karakter eksklusif.</p>
+        <div class="price">Mulai Rp135.000</div>
+        <div class="price-options"><strong>Depan saja:</strong> Rp135.000<br><strong>Depan + belakang:</strong> Rp145.000</div>
+        <div class="free-shipping">GRATIS ONGKIR</div>
+        <div class="sizes"><span class="size">S</span><span class="size">M</span><span class="size">L</span><span class="size">XL</span><span class="size">XXL</span></div>
+        <select class="variant-select" data-product="mf_starcollections" aria-label="Pilih desain STARCOLLECTIONS">
+          <option value="front">Desain depan saja — Rp135.000</option>
+          <option value="front_back">Desain depan + belakang — Rp145.000</option>
+        </select>
+        <button class="buy" onclick="addProductFromCard(this)">+ TAMBAH KE KERANJANG</button>
+        <button class="buy" onclick="buyProductFromCard(this)">BELI SEKARANG →</button>
+      </div>
+    </article>
+
+    <article class="product" data-product-id="mf_success" itemscope itemtype="https://schema.org/Product">
+      <div class="product-media">
+        <span class="badge">09</span>
+        <img src="foto/SUCCESS.jpeg" alt="SUCCESS" itemprop="image" data-product-id="mf_success">
+      </div>
+      <div class="info">
+        <h3 itemprop="name">SUCCESS</h3>
+        <p>Desain motivasional untuk perjalanan menuju sukses.</p>
+        <div class="price">Mulai Rp135.000</div>
+        <div class="price-options"><strong>Depan saja:</strong> Rp135.000<br><strong>Depan + belakang:</strong> Rp145.000</div>
+        <div class="free-shipping">GRATIS ONGKIR</div>
+        <div class="sizes"><span class="size">S</span><span class="size">M</span><span class="size">L</span><span class="size">XL</span><span class="size">XXL</span></div>
+        <select class="variant-select" data-product="mf_success" aria-label="Pilih desain SUCCESS">
+          <option value="front">Desain depan saja — Rp135.000</option>
+          <option value="front_back">Desain depan + belakang — Rp145.000</option>
+        </select>
+        <button class="buy" onclick="addProductFromCard(this)">+ TAMBAH KE KERANJANG</button>
+        <button class="buy" onclick="buyProductFromCard(this)">BELI SEKARANG →</button>
+      </div>
+    </article>
+
+    <article class="product" data-product-id="mf_underground" itemscope itemtype="https://schema.org/Product">
+      <div class="product-media">
+        <span class="badge">10</span>
+        <img src="foto/UNDERGROUND.jpeg" alt="UNDERGROUND" itemprop="image" data-product-id="mf_underground">
+      </div>
+      <div class="info">
+        <h3 itemprop="name">UNDERGROUND</h3>
+        <p>Nuansa underground yang gelap, tegas, dan modern.</p>
+        <div class="price">Mulai Rp135.000</div>
+        <div class="price-options"><strong>Depan saja:</strong> Rp135.000<br><strong>Depan + belakang:</strong> Rp145.000</div>
+        <div class="free-shipping">GRATIS ONGKIR</div>
+        <div class="sizes"><span class="size">S</span><span class="size">M</span><span class="size">L</span><span class="size">XL</span><span class="size">XXL</span></div>
+        <select class="variant-select" data-product="mf_underground" aria-label="Pilih desain UNDERGROUND">
+          <option value="front">Desain depan saja — Rp135.000</option>
+          <option value="front_back">Desain depan + belakang — Rp145.000</option>
+        </select>
+        <button class="buy" onclick="addProductFromCard(this)">+ TAMBAH KE KERANJANG</button>
+        <button class="buy" onclick="buyProductFromCard(this)">BELI SEKARANG →</button>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="brand-section" id="brand">
+  <div class="brand-grid">
+    <div>
+      <div class="section-label">02 / THE BRAND</div>
+      <h2>WEAR<br>YOUR<br>MIND.</h2>
+      <p>
+        MIND FORCE adalah streetwear untuk orang yang punya karakter,
+        mindset, dan keberanian untuk tampil berbeda.
+      </p>
+    </div>
+    <div class="brand-box">
+      <strong>MIND<br>FORCE</strong>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="reseller">
+  <div class="section-label">03 / RESELLER</div>
+  <h2>BUILD YOUR OWN BRAND.</h2>
+  <div style="height:20px"></div>
+
+  <div class="reseller">
+    <h3>RESELLER & CUSTOM BRAND</h3>
+    <p>
+      Punya brand sendiri? Konsultasikan kebutuhan produksi kaos,
+      custom desain, dan branding kamu bersama MIND FORCE.
+    </p>
+
+    <div class="reseller-list">
+      <div>CUSTOM LOGO BRAND</div>
+      <div>CUSTOM DESAIN</div>
+      <div>UKURAN S — XXL</div>
+      <div>PRODUKSI RESELLER</div>
+      <div>KONSULTASI DESAIN</div>
+      <div>ORDER VIA WHATSAPP</div>
+    </div>
+
+    <button class="buy" onclick="openReseller()">MULAI BRAND SAYA →</button>
+  </div>
+</section>
+
+</main>
+
+<footer id="kontak">
+  <div class="footer-inner">
+    <div>
+      <h2>MIND FORCE</h2>
+      <p>WEAR YOUR MIND.</p>
+      <p>Streetwear with character.</p>
+    </div>
+
+    <div class="footer-links">
+      <a href="#koleksi">KOLEKSI</a>
+      <a href="#reseller">RESELLER</a>
+      <a href="https://wa.me/6285861812560" target="_blank">WHATSAPP</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 MIND FORCE. ALL RIGHTS RESERVED.</div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+<aside class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h2>KERANJANG</h2>
+    <button class="cart-close" onclick="toggleCart()">×</button>
+  </div>
+
+  <div class="cart-content" id="cartContent">
+    <div class="empty-cart">Keranjang masih kosong.</div>
+  </div>
+
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>TOTAL</span>
+      <span id="cartTotal">Rp0</span>
+    </div>
+
+    <button class="checkout-cart" onclick="checkoutCart()">
+      CHECKOUT VIA WHATSAPP →
+    </button>
+  </div>
+</aside>
+
+<!-- CHECKOUT MODAL -->
+<div class="checkout-modal" id="checkoutModal">
+  <div class="checkout-box">
+
+    <button class="checkout-close" onclick="closeCheckout()">×</button>
+
+    <h3>Checkout Pesanan</h3>
+    <p class="checkout-sub">
+      Isi data pesanan, lalu lanjutkan ke WhatsApp.
+    </p>
+
+    <div class="selected-product">
+      <img id="selectedImage" src="" alt="Produk">
+      <div>
+        <strong id="selectedProduct">Produk</strong>
+        <span id="selectedProductVariant">Desain depan saja • Rp135.000 / pcs • GRATIS ONGKIR</span>
+      </div>
+    </div>
+
+    <form id="checkoutForm">
+
+      <div class="form-grid">
+
+        <div class="field">
+          <label>NAMA LENGKAP</label>
+          <input id="customerName" required placeholder="Nama lengkap">
+        </div>
+
+        <div class="field">
+          <label>NO. WHATSAPP</label>
+          <input id="phone" type="tel" required placeholder="08xxxxxxxxxx">
+        </div>
+
+        <div class="field full">
+          <label>JENIS DESAIN</label>
+          <select id="designType" required>
+            <option value="front">Desain depan saja — Rp135.000</option>
+            <option value="front_back">Desain depan + belakang — Rp145.000</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>UKURAN</label>
+          <select id="size" required>
+            <option value="">Pilih ukuran</option>
+            <option>S</option>
+            <option>M</option>
+            <option>L</option>
+            <option>XL</option>
+            <option>XXL</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>JUMLAH</label>
+          <input id="quantity" type="number" min="1" value="1" required>
+        </div>
+
+        <div class="field full">
+          <label>ALAMAT LENGKAP</label>
+          <textarea id="address" required placeholder="Jalan, nomor rumah, desa, kecamatan, kota/kabupaten, provinsi, kode pos"></textarea>
+        </div>
+
+        <div class="field">
+          <label>METODE PEMBAYARAN</label>
+          <select id="paymentMethod" required>
+            <option value="">Pilih pembayaran</option>
+            <option value="Transfer Bank">Transfer Bank</option>
+            <option value="E-Wallet">E-Wallet</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>KODE POS</label>
+          <input id="postalCode" inputmode="numeric" placeholder="Contoh: 40123">
+        </div>
+
+        <div class="field full">
+          <label>CATATAN</label>
+          <textarea id="note" placeholder="Catatan tambahan (opsional)"></textarea>
+        </div>
+
+      </div>
+
+      <div class="checkout-summary">
+        <div class="summary-row">
+          <span>Harga satuan</span>
+          <strong id="summaryUnitPrice">Rp135.000</strong>
+        </div>
+
+        <div class="summary-row">
+          <span>Jumlah</span>
+          <strong id="summaryQty">1</strong>
+        </div>
+
+        <div class="summary-row">
+          <span>Ongkir</span>
+          <strong>GRATIS</strong>
+        </div>
+
+        <div class="summary-row summary-total">
+          <span>TOTAL</span>
+          <strong id="summaryTotal">Rp135.000</strong>
+        </div>
+      </div>
+
+      
+<div style="margin-top:15px;padding:13px;background:#f5f5f5;border:1px solid #e5e5e5;font-size:11px;color:#666">
+  <strong style="color:#111">PEMBAYARAN</strong><br>
+  Pilih Transfer Bank atau E-Wallet saat checkout. Detail rekening/e-wallet dapat dikonfirmasi melalui WhatsApp setelah pesanan dikirim.
+</div>
+
+      <button class="checkout-submit" type="submit">
+        LANJUT CHECKOUT VIA WHATSAPP →
+      </button>
+
+    </form>
+  </div>
+</div>
+
+<!-- RESELLER MODAL -->
+<div class="checkout-modal" id="resellerModal">
+  <div class="checkout-box">
+
+    <button class="checkout-close" onclick="closeReseller()">×</button>
+
+    <h3>Reseller & Custom Brand</h3>
+    <p class="checkout-sub">
+      Isi data singkat untuk konsultasi paket reseller dan custom brand.
+    </p>
+
+    <form id="resellerForm">
+
+      <div class="form-grid">
+
+        <div class="field">
+          <label>NAMA</label>
+          <input id="resellerName" required>
+        </div>
+
+        <div class="field">
+          <label>NO. WHATSAPP</label>
+          <input id="resellerPhone" type="tel" required>
+        </div>
+
+        <div class="field full">
+          <label>NAMA BRAND</label>
+          <input id="brandName" required placeholder="Nama brand kamu">
+        </div>
+
+        <div class="field">
+          <label>JUMLAH PESANAN</label>
+          <input id="resellerQty" type="number" min="1" placeholder="Contoh: 20">
+        </div>
+
+        <div class="field">
+          <label>DESAIN SUDAH ADA?</label>
+          <select id="hasDesign">
+            <option>Sudah ada</option>
+            <option>Belum ada</option>
+          </select>
+        </div>
+
+        <div class="field full">
+          <label>CATATAN</label>
+          <textarea id="resellerNote" placeholder="Jelaskan kebutuhan brand kamu"></textarea>
+        </div>
+
+      </div>
+
+      <button class="checkout-submit" type="submit">
+        KONSULTASI VIA WHATSAPP →
+      </button>
+
+    </form>
+  </div>
+</div>
+
+<script>
+const PRICE_FRONT = 135000;
+const PRICE_FRONT_BACK = 145000;
+const PRICE = PRICE_FRONT;
+const WA_NUMBER = "6285861812560";
+
+let cart = [];
+let selectedProduct = "";
+let selectedImage = "";
+let selectedDesignType = "front";
+
+function downloadMindForceCatalog(){
+  const node = document.getElementById("mind-force-product-catalog");
+  if(!node){
+    alert("Data katalog tidak ditemukan.");
+    return;
+  }
+  const blob = new Blob([node.textContent.trim()], {type:"application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "mind-force-catalog.json";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+function formatRupiah(number){
+  return new Intl.NumberFormat("id-ID", {
+    style:"currency",
+    currency:"IDR",
+    maximumFractionDigits:0
+  }).format(number);
+}
+
+/* =========================
+   KERANJANG
+========================= */
+
+function toggleCart(){
+  const drawer = document.getElementById("cartDrawer");
+  const willOpen = !drawer.classList.contains("active");
+
+  drawer.classList.toggle("active");
+  document.getElementById("cartOverlay").classList.toggle("active");
+
+  if(willOpen){
+    mfTrackCustom("CartViewed", {
+      content_type: "product",
+      num_items: cart.reduce((sum, item) => sum + item.quantity, 0),
+      value: cart.reduce((sum, item) => sum + (item.price * item.quantity), 0),
+      currency: "IDR"
+    });
+  }
+}
+
+function getDesignLabel(type){
+  return type === "front_back" ? "Desain depan + belakang" : "Desain depan saja";
+}
+
+function getDesignPrice(type){
+  return type === "front_back" ? PRICE_FRONT_BACK : PRICE_FRONT;
+}
+
+function variantProductId(name,type){
+  return productIdFromName(name) + "_" + (type === "front_back" ? "front_back" : "front");
+}
+
+function addProductFromCard(button){
+  const card=button.closest('.product');
+  const select=card.querySelector('.variant-select');
+  const type=select ? select.value : 'front';
+  const name=card.querySelector('h3')?.textContent.trim() || 'MIND FORCE';
+  const image=card.querySelector('img')?.getAttribute('src') || '';
+  addToCart(name,image,getDesignPrice(type),type);
+}
+
+function buyProductFromCard(button){
+  const card=button.closest('.product');
+  const select=card.querySelector('.variant-select');
+  const type=select ? select.value : 'front';
+  const name=card.querySelector('h3')?.textContent.trim() || 'MIND FORCE';
+  const image=card.querySelector('img')?.getAttribute('src') || '';
+  openCheckout(name,image,type);
+}
+
+function addToCart(name,image,price,designType="front"){
+  const existing = cart.find(item => item.name === name && item.designType === designType);
+
+  if(existing){
+    existing.quantity += 1;
+  }else{
+    cart.push({
+      name:name,
+      image:image,
+      price:price,
+      designType:designType,
+      quantity:1
+    });
+  }
+
+  mfTrack("AddToCart", {
+    content_name: name + " — " + getDesignLabel(designType),
+    content_type: "product",
+    content_ids: [variantProductId(name, designType)],
+    value: price,
+    currency: "IDR"
+  });
+
+  renderCart();
+
+  document.getElementById("cartDrawer").classList.add("active");
+  document.getElementById("cartOverlay").classList.add("active");
+}
+
+/*
+  PURCHASE EVENT - JANGAN DIPANGGIL SAAT SEKADAR KLIK WHATSAPP.
+  Panggil mfTrackPurchaseConfirmed(data) hanya setelah pembayaran benar-benar terkonfirmasi.
+*/
+function mfTrackPurchaseConfirmed(data){
+  if(typeof fbq === "function"){
+    fbq('track', 'Purchase', {
+      content_name: data.content_name || "MIND FORCE",
+      content_type: "product",
+      content_ids: data.content_ids || [],
+      num_items: data.num_items || 1,
+      value: Number(data.value || 0),
+      currency: "IDR"
+    });
+  }
+}
+
+function productIdFromName(name){
+  return "mf_" + name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "_")
+    .replace(/^_|_$/g, "");
+}
+
+function removeFromCart(index){
+  cart.splice(index,1);
+  renderCart();
+}
+
+function renderCart(){
+
+  const content = document.getElementById("cartContent");
+  const count = document.getElementById("cartCount");
+  const totalBox = document.getElementById("cartTotal");
+
+  let total = 0;
+  let quantity = 0;
+
+  if(cart.length === 0){
+    content.innerHTML =
+      '<div class="empty-cart">Keranjang masih kosong.</div>';
+
+    count.textContent = "0";
+    totalBox.textContent = "Rp0";
+    return;
+  }
+
+  let html = "";
+
+  cart.forEach((item,index)=>{
+
+    const subtotal = item.price * item.quantity;
+
+    total += subtotal;
+    quantity += item.quantity;
+
+    html += `
+      <div class="cart-item">
+
+        <img src="${item.image}" alt="${item.name}">
+
+        <div class="cart-info">
+          <h4>${item.name}</h4>
+          <p>${getDesignLabel(item.designType)}</p>
+          <p>${formatRupiah(item.price)}</p>
+          <p>Jumlah: ${item.quantity}</p>
+          <p>Subtotal: ${formatRupiah(subtotal)}</p>
+        </div>
+
+        <button
+          class="cart-remove"
+          onclick="removeFromCart(${index})">
+          HAPUS
+        </button>
+
+      </div>
+    `;
+  });
+
+  content.innerHTML = html;
+  count.textContent = quantity;
+  totalBox.textContent = formatRupiah(total) + " • ONGKIR GRATIS";
+}
+
+function checkoutCart(){
+
+  if(cart.length === 0){
+    alert("Keranjang masih kosong.");
+    return;
+  }
+
+  const cartValue = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+  const cartQty = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+  mfTrack("InitiateCheckout", {
+    content_type: "product",
+    content_ids: cart.map(item => variantProductId(item.name, item.designType)),
+    num_items: cartQty,
+    value: cartValue,
+    currency: "IDR"
+  });
+
+  let message =
+`Halo MIND FORCE, saya ingin melakukan checkout.
+
+*DETAIL PESANAN*
+
+`;
+
+  let total = 0;
+
+  cart.forEach(item=>{
+
+    const subtotal = item.price * item.quantity;
+
+    total += subtotal;
+
+    message +=
+`Produk: ${item.name}
+Desain: ${getDesignLabel(item.designType)}
+Jumlah: ${item.quantity}
+Harga: ${formatRupiah(item.price)}
+Subtotal: ${formatRupiah(subtotal)}
+
+`;
+  });
+
+  message +=
+`*TOTAL: ${formatRupiah(total)}*
+Ongkir: GRATIS
+
+Mohon konfirmasi pesanan, ukuran, stok, dan pembayaran saya.
+Terima kasih.`;
+
+  mfTrackCustom("WhatsAppCartCheckout", {
+    content_type: "product",
+    content_ids: cart.map(item => productIdFromName(item.name)),
+    num_items: cartQty,
+    value: total,
+    currency: "IDR"
+  });
+
+  window.location.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(message);
+}
+
+/* =========================
+   CHECKOUT PRODUK
+========================= */
+
+function openCheckout(product,image,designType="front"){
+
+  selectedProduct = product;
+  selectedImage = image;
+  selectedDesignType = designType;
+
+  document.getElementById("selectedProduct").textContent = product;
+  document.getElementById("selectedImage").src = image;
+  document.getElementById("designType").value = designType;
+
+  const unitPrice = getDesignPrice(designType);
+
+  document.getElementById("selectedProductVariant").textContent =
+    getDesignLabel(designType) + " • " + formatRupiah(unitPrice) + " / pcs • GRATIS ONGKIR";
+
+  mfTrack("InitiateCheckout", {
+    content_name: product + " — " + getDesignLabel(designType),
+    content_type: "product",
+    content_ids: [variantProductId(product, designType)],
+    num_items: 1,
+    value: unitPrice,
+    currency: "IDR"
+  });
+
+  document.getElementById("quantity").value = 1;
+  document.getElementById("summaryQty").textContent = 1;
+  document.getElementById("summaryUnitPrice").textContent = formatRupiah(unitPrice);
+  document.getElementById("summaryTotal").textContent = formatRupiah(unitPrice);
+
+  document.getElementById("checkoutModal").classList.add("active");
+  document.body.style.overflow = "hidden";
+}
+
+function closeCheckout(){
+
+  document.getElementById("checkoutModal").classList.remove("active");
+
+  document.body.style.overflow = "";
+}
+
+document.getElementById("quantity").addEventListener("input",function(){
+
+  const quantity =
+    Math.max(1,parseInt(this.value) || 1);
+
+  this.value = quantity;
+
+  document.getElementById("summaryQty").textContent =
+    quantity;
+
+  document.getElementById("summaryTotal").textContent =
+    formatRupiah(getDesignPrice(document.getElementById("designType").value) * quantity);
+});
+
+document.getElementById("designType").addEventListener("change",function(){
+  selectedDesignType = this.value;
+  const unitPrice = getDesignPrice(this.value);
+  const quantity = Math.max(1, parseInt(document.getElementById("quantity").value) || 1);
+  document.getElementById("selectedProductVariant").textContent =
+    getDesignLabel(this.value) + " • " + formatRupiah(unitPrice) + " / pcs • GRATIS ONGKIR";
+  document.getElementById("summaryUnitPrice").textContent = formatRupiah(unitPrice);
+  document.getElementById("summaryTotal").textContent = formatRupiah(unitPrice * quantity);
+});
+
+document.getElementById("checkoutForm").addEventListener("submit",function(e){
+
+  e.preventDefault();
+
+  const name =
+    document.getElementById("customerName").value.trim();
+
+  const phone =
+    document.getElementById("phone").value.trim();
+
+  const size =
+    document.getElementById("size").value;
+
+  const quantity =
+    parseInt(document.getElementById("quantity").value);
+
+  const address =
+    document.getElementById("address").value.trim();
+
+  const note =
+    document.getElementById("note").value.trim();
+
+  const paymentMethod =
+    document.getElementById("paymentMethod").value;
+
+  const postalCode =
+    document.getElementById("postalCode").value.trim();
+
+  const unitPrice = getDesignPrice(selectedDesignType);
+  const total = unitPrice * quantity;
+
+  // Jangan kirim Purchase di sini: tombol ini baru membuka WhatsApp.
+  // Purchase sebaiknya dikirim setelah pembayaran benar-benar terkonfirmasi.
+  const purchaseData = {
+    content_name: selectedProduct + " — " + getDesignLabel(selectedDesignType),
+    content_type: "product",
+    content_ids: [variantProductId(selectedProduct, selectedDesignType)],
+    num_items: quantity,
+    value: total,
+    currency: "IDR"
+  };
+
+  mfTrackCustom("WhatsAppCheckoutHandoff", {
+    content_name: selectedProduct,
+    content_type: "product",
+    content_ids: [variantProductId(selectedProduct, selectedDesignType)],
+    num_items: quantity,
+    value: total,
+    currency: "IDR",
+    payment_method: paymentMethod
+  });
+
+  const message =
+`Halo MIND FORCE, saya ingin melakukan checkout.
+
+*DETAIL PESANAN*
+
+Produk: ${selectedProduct}
+Desain: ${getDesignLabel(selectedDesignType)}
+Ukuran: ${size}
+Jumlah: ${quantity} pcs
+Harga satuan: ${formatRupiah(unitPrice)}
+Total: ${formatRupiah(total)}
+Ongkir: GRATIS
+
+*DATA PEMBELI*
+
+Nama: ${name}
+No. WhatsApp: ${phone}
+
+Alamat:
+${address}
+
+Kode Pos: ${postalCode || "-"}
+
+Metode Pembayaran: ${paymentMethod}
+
+Catatan:
+${note || "-"}
+
+Mohon konfirmasi ketersediaan dan proses pesanan saya.
+Terima kasih.`;
+
+  window.location.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(message);
+
+});
+
+/* =========================
+   RESELLER
+========================= */
+
+function openReseller(){
+  document.getElementById("resellerModal").classList.add("active");
+  document.body.style.overflow = "hidden";
+}
+
+function closeReseller(){
+  document.getElementById("resellerModal").classList.remove("active");
+  document.body.style.overflow = "";
+}
+
+document.getElementById("resellerForm").addEventListener("submit",function(e){
+
+  e.preventDefault();
+
+  const name =
+    document.getElementById("resellerName").value.trim();
+
+  const phone =
+    document.getElementById("resellerPhone").value.trim();
+
+  const brand =
+    document.getElementById("brandName").value.trim();
+
+  const qty =
+    document.getElementById("resellerQty").value;
+
+  const design =
+    document.getElementById("hasDesign").value;
+
+  const note =
+    document.getElementById("resellerNote").value.trim();
+
+  mfTrackCustom("Lead", {
+    content_name: "Reseller & Custom Brand",
+    content_category: "Reseller",
+    currency: "IDR"
+  });
+
+  const message =
+`Halo MIND FORCE, saya tertarik dengan program Reseller & Custom Brand.
+
+*DATA RESELLER*
+
+Nama: ${name}
+No. WhatsApp: ${phone}
+Nama Brand: ${brand}
+Jumlah Pesanan: ${qty || "-"}
+Desain: ${design}
+
+Catatan:
+${note || "-"}
+
+Saya ingin mendapatkan informasi paket, harga, dan minimal order.`;
+
+  window.location.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(message);
+
+});
+
+/* Tutup modal jika klik area luar */
+document.getElementById("checkoutModal").addEventListener("click",function(e){
+  if(e.target === this) closeCheckout();
+});
+
+document.getElementById("resellerModal").addEventListener("click",function(e){
+  if(e.target === this) closeReseller();
+});
+
+
+/* =========================
+   PRODUCT VIEW TRACKING
+========================= */
+document.addEventListener("DOMContentLoaded", function(){
+  const cards = document.querySelectorAll(".product[data-product-id]");
+  const viewed = new Set();
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        const card = entry.target;
+        const id = card.dataset.productId;
+        const title = card.querySelector("h3")?.textContent.trim() || id;
+
+        if(!viewed.has(id)){
+          viewed.add(id);
+          mfTrack("ViewContent", {
+            content_name: title,
+            content_type: "product",
+            content_ids: [id],
+            value: PRICE,
+            currency: "IDR"
+          });
+        }
+      }
+    });
+  }, {threshold: 0.35});
+
+  cards.forEach(card => observer.observe(card));
+});
+
+renderCart();
+</script>
+
+</body>
+</html>
